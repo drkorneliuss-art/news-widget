@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Новости ТГ</string>
+    <string name="widget_header">Новости ТГ</string>
+    <string name="widget_description">Свежие посты из Telegram-каналов на рабочем столе</string>
+    <string name="refresh">Обновить</string>
+    <string name="loading">Загружаю новости…</string>
+    <string name="add_hint">@username или ссылка t.me/…</string>
+</resources>

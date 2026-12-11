@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/fg"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp"
+            android:text="Посты из публичных Telegram-каналов прямо на рабочем столе. Добавьте виджет: долгое нажатие на рабочий стол → Виджеты → «Новости ТГ»."
+            android:textColor="@color/sub"
+            android:textSize="13sp" />
+
+        <!-- Каналы -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="Каналы" />
+            <LinearLayout
+                android:id="@+id/channels_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="8dp">
+                <EditText
+                    android:id="@+id/add_input"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/add_hint"
+                    android:inputType="textUri"
+                    android:imeOptions="actionDone"
+                    android:singleLine="true"
+                    android:textColor="@color/fg"
+                    android:textColorHint="@color/sub"
+                    android:textSize="14sp" />
+                <Button
+                    android:id="@+id/add_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Добавить" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/add_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sub"
+                android:textSize="12sp"
+                android:visibility="gone" />
+            <Button
+                android:id="@+id/reset_btn"
+                style="@android:style/Widget.Material.Button.Borderless.Colored"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Сбросить к стандартным" />
+        </LinearLayout>
+
+        <!-- Обновление -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="Обновление по расписанию" />
+            <RadioGroup
+                android:id="@+id/interval_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <RadioButton android:id="@+id/int15" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="15 мин" android:textColor="@color/fg" />
+                <RadioButton android:id="@+id/int30" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="30 мин" android:textColor="@color/fg" />
+                <RadioButton android:id="@+id/int60" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="60 мин" android:textColor="@color/fg" />
+            </RadioGroup>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="15 минут — минимум, который разрешает Android (WorkManager). Кнопка ↻ на виджете обновляет сразу."
+                android:textColor="@color/sub"
+                android:textSize="12sp" />
+
+            <TextView style="@style/CardTitle" android:paddingTop="12dp" android:text="Тема виджета" />
+            <RadioGroup
+                android:id="@+id/theme_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <RadioButton android:id="@+id/th_auto" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Как в системе" android:textColor="@color/fg" />
+                <RadioButton android:id="@+id/th_light" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Светлая" android:textColor="@color/fg" />
+                <RadioButton android:id="@+id/th_dark" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Тёмная" android:textColor="@color/fg" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Батарея -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="Работа в фоне (OnePlus)" />
+            <TextView
+                android:id="@+id/battery_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sub"
+                android:textSize="13sp" />
+            <Button
+                android:id="@+id/battery_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Отключить оптимизацию батареи" />
+            <Button
+                android:id="@+id/appinfo_btn"
+                style="@android:style/Widget.Material.Button.Borderless.Colored"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Открыть настройки приложения" />
+        </LinearLayout>
+
+        <!-- Превью -->
+        <LinearLayout style="@style/Card">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView style="@style/CardTitle" android:layout_width="0dp" android:layout_weight="1" android:text="Последние посты" />
+                <Button
+                    android:id="@+id/refresh_btn"
+                    style="@android:style/Widget.Material.Button.Borderless.Colored"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Обновить" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/preview_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sub"
+                android:textSize="12sp" />
+            <LinearLayout
+                android:id="@+id/preview_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
